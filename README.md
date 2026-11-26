@@ -16,6 +16,7 @@
 [![Prisma + SQLite](https://img.shields.io/badge/Prisma-SQLite-2d3748?logo=prisma)](#)
 [![i18n — 7 languages](https://img.shields.io/badge/i18n-7_langs-7c3aed)](#)
 [![License: MIT](https://img.shields.io/github/license/Nottra/lead-machine?color=0969da)](./LICENSE)
+[![CodeQL](https://github.com/Nottra/lead-machine/actions/workflows/codeql.yml/badge.svg)](https://github.com/Nottra/lead-machine/actions/workflows/codeql.yml)
 [![Release](https://img.shields.io/github/v/release/Nottra/lead-machine?color=2dd4bf)](https://github.com/Nottra/lead-machine/releases)
 
 ---
