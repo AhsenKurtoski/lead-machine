@@ -248,7 +248,7 @@ const OUTRO_HTML = brandCard({
   title: "Meno ricerca.<br><span>Più clienti.</span>",
   subtitle:
     "Lead Machine trova le attività della tua città, verifica i dati e ti porta dal primo contatto alla ricevuta.",
-  footer: "github.com/Nottra/lead-machine",
+  footer: "github.com/nottra-dev/lead-machine",
   accent: "#f5b544",
   align: "center",
 });

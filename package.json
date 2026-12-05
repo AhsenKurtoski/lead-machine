@@ -5,13 +5,13 @@
   "description": "Open-source local lead generation platform — find, score and contact nearby businesses for free. 100% self-hosted, SQLite + Next.js.",
   "license": "MIT",
   "author": "Nottra & Lead Machine Contributors",
-  "homepage": "https://github.com/Nottra/lead-machine#readme",
+  "homepage": "https://github.com/nottra-dev/lead-machine#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Nottra/lead-machine.git"
+    "url": "git+https://github.com/nottra-dev/lead-machine.git"
   },
   "bugs": {
-    "url": "https://github.com/Nottra/lead-machine/issues"
+    "url": "https://github.com/nottra-dev/lead-machine/issues"
   },
   "keywords": [
     "Nottra-Nottra",

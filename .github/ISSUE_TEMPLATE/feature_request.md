@@ -18,4 +18,4 @@ Hai valutato altre strade?
 **Contesto aggiuntivo**
 Mockup, esempi di altri tool, qualsiasi riferimento utile.
 
-> 💡 Prima di aprire una issue, controlla la [roadmap](https://github.com/Nottra/lead-machine/blob/main/website/messages/it.json) e le discussioni: l'idea potrebbe già essere pianificata.
+> 💡 Prima di aprire una issue, controlla la [roadmap](https://github.com/nottra-dev/lead-machine/blob/main/website/messages/it.json) e le discussioni: l'idea potrebbe già essere pianificata.

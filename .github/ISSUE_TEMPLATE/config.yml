@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: 🔐 Segnalazione di sicurezza
-    url: https://github.com/Nottra/lead-machine/blob/main/SECURITY.md
+    url: https://github.com/nottra-dev/lead-machine/blob/main/SECURITY.md
     about: Per vulnerabilità e problemi di sicurezza non aprire issue pubbliche.
   - name: 📖 Documentazione
-    url: https://github.com/Nottra/lead-machine/blob/main/API.md
+    url: https://github.com/nottra-dev/lead-machine/blob/main/API.md
     about: Riferimento API, installazione e configurazione.

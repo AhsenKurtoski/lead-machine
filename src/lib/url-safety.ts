@@ -198,7 +198,7 @@ export async function fetchPublicHtml(
       redirect: "manual",
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
-        "User-Agent": "LeadMachine/1.0 (+https://github.com/Nottra/lead-machine)",
+        "User-Agent": "LeadMachine/1.0 (+https://github.com/nottra-dev/lead-machine)",
         Accept: "text/html,application/xhtml+xml",
         ...options.headers,
       },

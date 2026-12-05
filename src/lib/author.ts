@@ -15,6 +15,6 @@ export const AUTHOR = {
   name: "Nottra",
   /** Variante senza spazio: e' cosi' che viene cercato/profilato. */
   handle: "Nottra",
-  url: "https://github.com/Nottra",
+  url: "https://github.com/nottra-dev",
   jobTitle: "Software developer",
 } as const;

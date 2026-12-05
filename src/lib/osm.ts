@@ -11,7 +11,7 @@
 // e l'email dell'utente viene aggiunta solo se e' un indirizzo reale.
 // ============================================================
 
-export const PROJECT_URL = "https://github.com/Nottra/lead-machine";
+export const PROJECT_URL = "https://github.com/nottra-dev/lead-machine";
 const APP = "LeadMachine/1.0";
 
 /**

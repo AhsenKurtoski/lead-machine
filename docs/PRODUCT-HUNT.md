@@ -18,7 +18,7 @@ Find nearby businesses on OpenStreetMap, score them 0–100, verify their contac
 
 **Links**
 - Sito / demo live: `https://website-mocha-one-59.vercel.app` (o dominio custom quando collegato)
-- GitHub: `https://github.com/Nottra/lead-machine`
+- GitHub: `https://github.com/nottra-dev/lead-machine`
 
 ## Galleria (5 asset, in ordine)
 
