@@ -67,6 +67,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
   const [searchRadiusM, setSearchRadiusM] = React.useState(5000);
 
   // Pagine "a tutta pagina" senza sidebar: login, sito demo, ricevuta
@@ -120,6 +121,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     void fetch("/api/leads/verify/retry", { method: "POST" }).catch(() => {});
   }, [barePage]);
 
+  // Drawer mobile: Escape chiude e riporta il focus al pulsante che l'ha
+  // aperto, il fondo non scrolla, il primo link riceve il focus. Senza questo
+  // il menu copriva la pagina e si chiudeva solo toccando lo sfondo.
+  React.useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButtonRef.current?.focus();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const firstLink = document.querySelector<HTMLElement>("#mobile-nav a");
+    firstLink?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   if (barePage) {
     return <>{children}</>;
   }
@@ -131,7 +153,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         className="hidden md:flex w-64 flex-col border-r bg-card/50 backdrop-blur"
         aria-label="Main navigation"
       >
-        <SidebarContent pathname={pathname} searchRadiusM={searchRadiusM} />
+        <SidebarContent
+          pathname={pathname}
+          searchRadiusM={searchRadiusM}
+          navId="desktop-nav"
+        />
       </aside>
 
       {/* Sidebar mobile (drawer) */}
@@ -147,7 +173,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             role="navigation"
             aria-label="Mobile navigation"
           >
-            <SidebarContent pathname={pathname} searchRadiusM={searchRadiusM} onNavigate={() => setOpen(false)} />
+            <SidebarContent
+              pathname={pathname}
+              searchRadiusM={searchRadiusM}
+              navId="mobile-nav"
+              onNavigate={() => setOpen(false)}
+              onClose={() => setOpen(false)}
+            />
           </aside>
         </div>
       )}
@@ -159,6 +191,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className="sticky top-0 z-40 flex h-16 items-center gap-2 md:gap-4 border-b bg-background/80 px-3 md:px-6 backdrop-blur"
         >
           <Button
+            ref={menuButtonRef}
             variant="ghost"
             size="icon"
             className="md:hidden"
@@ -201,11 +234,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 function SidebarContent({
   pathname,
   searchRadiusM,
+  navId,
   onNavigate,
+  onClose,
 }: {
   pathname: string;
   searchRadiusM: number;
+  navId: string;
   onNavigate?: () => void;
+  onClose?: () => void;
 }) {
   const { t, config } = useLocale();
   return (
@@ -215,9 +252,20 @@ function SidebarContent({
         <span className="text-lg font-bold tracking-tight">
           {t("app.title")}
         </span>
+        {onClose ? (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="ml-auto"
+            onClick={onClose}
+            aria-label="Chiudi menu"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </Button>
+        ) : null}
       </div>
       <nav
-        id="mobile-nav"
+        id={navId}
         className="flex-1 space-y-1 p-2 md:p-3 overflow-y-auto"
         aria-label="Primary"
       >
